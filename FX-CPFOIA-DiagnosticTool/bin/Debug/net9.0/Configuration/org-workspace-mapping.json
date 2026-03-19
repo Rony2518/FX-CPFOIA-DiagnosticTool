@@ -1,0 +1,73 @@
+{
+  "Organizations": [
+    {
+      "Name": "Casepoint-US",
+      "Workspaces": [
+        {
+          "Name": "Production",
+          "Host": "pg-us-prod.example.com",
+          "Port": 5432,
+          "Database": "ARA_CSD",
+          "Username": "diag_readonly",
+          "Password": "CHANGE_ME",
+          "Schema": "f36oi5"
+        },
+        {
+          "Name": "UAT",
+          "Host": "pg-us-uat.example.com",
+          "Port": 5432,
+          "Database": "ARA_CSD",
+          "Username": "diag_readonly",
+          "Password": "CHANGE_ME",
+          "Schema": "f36oi5"
+        }
+      ]
+    },
+    {
+      "Name": "Casepoint-EU",
+      "Workspaces": [
+        {
+          "Name": "Production",
+          "Host": "pg-eu-prod.example.com",
+          "Port": 5432,
+          "Database": "ARA_CSD",
+          "Username": "diag_readonly",
+          "Password": "CHANGE_ME",
+          "Schema": "f36oi5"
+        },
+        {
+          "Name": "QA",
+          "Host": "pg-eu-qa.example.com",
+          "Port": 5432,
+          "Database": "ARA_CSD",
+          "Username": "diag_readonly",
+          "Password": "CHANGE_ME",
+          "Schema": "f36oi5"
+        }
+      ]
+    },
+    {
+      "Name": "Casepoint-CA",
+      "Workspaces": [
+        {
+          "Name": "Production",
+          "Host": "pg-ca-prod.example.com",
+          "Port": 5432,
+          "Database": "ARA_CSD",
+          "Username": "diag_readonly",
+          "Password": "CHANGE_ME",
+          "Schema": "f36oi5"
+        },
+        {
+          "Name": "DEV",
+          "Host": "pg-ca-dev.example.com",
+          "Port": 5432,
+          "Database": "ARA_CSD",
+          "Username": "diag_readonly",
+          "Password": "CHANGE_ME",
+          "Schema": "f36oi5"
+        }
+      ]
+    }
+  ]
+}

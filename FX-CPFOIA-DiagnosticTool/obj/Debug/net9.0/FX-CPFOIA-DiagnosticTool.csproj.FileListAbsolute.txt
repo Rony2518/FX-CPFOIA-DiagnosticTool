@@ -1,6 +1,5 @@
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\appsettings.Development.json
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\appsettings.json
-D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\global.json
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\FX-CPFOIA-DiagnosticTool.staticwebassets.runtime.json
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\FX-CPFOIA-DiagnosticTool.staticwebassets.endpoints.json
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\FX-CPFOIA-DiagnosticTool.exe
@@ -95,3 +94,9 @@ D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\refint\F
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\FX-CPFOIA-DiagnosticTool.pdb
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\FX-CPFOIA-DiagnosticTool.genruntimeconfig.cache
 D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\ref\FX-CPFOIA-DiagnosticTool.dll
+D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\Configuration\org-workspace-mapping.json
+D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\Dapper.dll
+D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\bin\Debug\net9.0\Npgsql.dll
+D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\FX-CPFOIA-DiagnosticTool.csproj.AssemblyReference.cache
+D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\FX-CPFOIA-DiagnosticTool.sourcelink.json
+D:\Projects\dhimmr\New folder\FX-CPFOIA-DiagnosticTool\obj\Debug\net9.0\FX-CPFOI.20A46FD3.Up2Date

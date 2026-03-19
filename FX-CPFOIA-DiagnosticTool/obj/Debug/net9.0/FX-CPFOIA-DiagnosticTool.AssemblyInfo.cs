@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FX-CPFOIA-DiagnosticTool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c401af0986ad59dcd22b55f0d9d774cee600207e")]
 [assembly: System.Reflection.AssemblyProductAttribute("FX-CPFOIA-DiagnosticTool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FX-CPFOIA-DiagnosticTool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

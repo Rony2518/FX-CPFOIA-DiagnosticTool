@@ -1,0 +1,197 @@
+@model FX_CPFOIA_DiagnosticTool.Models.DiagnosticResult
+@{
+    ViewData["Title"] = "Diagnostic Report";
+}
+
+<div class="mb-3">
+    <a asp-controller="Diagnostic" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        &larr; Back to Search
+    </a>
+</div>
+
+<!-- Summary Header -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Diagnostic Report</h5>
+        <small>@Model.DiagnosticRunTime.ToString("yyyy-MM-dd HH:mm:ss") UTC</small>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <strong>FX Entry ID:</strong>
+                <span class="text-primary fw-bold">@Model.FxEntryId</span>
+            </div>
+            <div class="col-md-4">
+                <strong>Connection:</strong> @Model.ConnectionInfo
+            </div>
+            <div class="col-md-4">
+                <strong>Master Record:</strong>
+                @if (Model.MasterRecordFound)
+                {
+                    <span class="badge bg-success">Found</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Not Found</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-warning">
+        <strong>Note:</strong> @Model.ErrorMessage
+    </div>
+}
+
+<!-- Master Record Details -->
+@if (Model.MasterRecordFound && Model.MasterRecord.Count > 0)
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h6 class="mb-0">Master Record Details</h6>
+        </div>
+        <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+            <table class="table table-sm table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Column</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var kv in Model.MasterRecord)
+                    {
+                        <tr>
+                            <td><code>@kv.Key</code></td>
+                            <td>
+                                @if (kv.Value == null)
+                                {
+                                    <span class="text-muted fst-italic">NULL</span>
+                                }
+                                else
+                                {
+                                    @kv.Value.ToString()
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Diagnostic Results Table -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        <h6 class="mb-0">Table Check Results</h6>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0" id="resultsTable">
+            <thead class="table-light">
+                <tr>
+                    <th>Table Name</th>
+                    <th>Status</th>
+                    <th>Missing Fields</th>
+                    <th>Issue Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var check in Model.TableChecks)
+                {
+                    <tr class="@(check.Status == FX_CPFOIA_DiagnosticTool.Models.CheckStatus.OK ? "" :
+                                 check.Status == FX_CPFOIA_DiagnosticTool.Models.CheckStatus.Missing ? "table-danger" : "table-warning")">
+                        <td><code>@check.TableName</code></td>
+                        <td>
+                            @switch (check.Status)
+                            {
+                                case FX_CPFOIA_DiagnosticTool.Models.CheckStatus.OK:
+                                    <span class="badge bg-success">OK</span>
+                                    break;
+                                case FX_CPFOIA_DiagnosticTool.Models.CheckStatus.Missing:
+                                    <span class="badge bg-danger">Missing</span>
+                                    break;
+                                case FX_CPFOIA_DiagnosticTool.Models.CheckStatus.Incomplete:
+                                    <span class="badge bg-warning text-dark">Incomplete</span>
+                                    break;
+                            }
+                        </td>
+                        <td>
+                            @if (check.MissingFields.Count > 0)
+                            {
+                                @foreach (var field in check.MissingFields)
+                                {
+                                    <code class="me-1">@field</code>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">&mdash;</span>
+                            }
+                        </td>
+                        <td>@check.IssueDescription</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Suggested Fix Queries -->
+@if (Model.SuggestedFixes.Count > 0)
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h6 class="mb-0">Suggested Fix Queries (@Model.SuggestedFixes.Count)</h6>
+        </div>
+        <div class="card-body">
+            <p class="text-muted small">Review and modify these queries before executing. Values marked <code>&lt;TODO:...&gt;</code> must be filled in manually.</p>
+
+            @foreach (var fix in Model.SuggestedFixes)
+            {
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <div>
+                            <strong>@fix.TableName</strong>
+                            <span class="badge @(fix.FixType == FX_CPFOIA_DiagnosticTool.Models.FixType.Insert ? "bg-danger" : "bg-warning text-dark") ms-2">
+                                @fix.FixType.ToString().ToUpper()
+                            </span>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm copy-btn" data-target="sql-@fix.TableName">
+                            Copy
+                        </button>
+                    </div>
+                    <p class="text-muted small mb-1">@fix.Description</p>
+                    <pre class="bg-dark text-light p-3 rounded" id="sql-@fix.TableName"><code>@fix.SqlQuery</code></pre>
+                </div>
+            }
+        </div>
+    </div>
+}
+else if (Model.TableChecks.All(c => c.Status == FX_CPFOIA_DiagnosticTool.Models.CheckStatus.OK))
+{
+    <div class="alert alert-success">
+        All tables passed the diagnostic check. No fixes needed.
+    </div>
+}
+
+@section Scripts {
+<script>
+    $(function () {
+        $('.copy-btn').on('click', function () {
+            const targetId = $(this).data('target');
+            const text = $('#' + targetId).find('code').text();
+            navigator.clipboard.writeText(text).then(() => {
+                const $btn = $(this);
+                $btn.text('Copied!').addClass('btn-success').removeClass('btn-outline-secondary');
+                setTimeout(() => {
+                    $btn.text('Copy').removeClass('btn-success').addClass('btn-outline-secondary');
+                }, 2000);
+            });
+        });
+    });
+</script>
+}
