@@ -1,0 +1,147 @@
+@{
+    ViewData["Title"] = "Diagnostic";
+    var organizations = ViewBag.Organizations as List<string> ?? new List<string>();
+    var error = ViewBag.Error as string;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">FX Migration Diagnostic</h4>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(error))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @error
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form asp-controller="Diagnostic" asp-action="Run" method="post" id="diagnosticForm">
+                    <div class="row mb-3">
+                        <div class="col-md-5">
+                            <label for="Organization" class="form-label fw-bold">Organization</label>
+                            <select class="form-select" id="Organization" name="Organization" required>
+                                <option value="">-- Select Organization --</option>
+                                @foreach (var org in organizations)
+                                {
+                                    <option value="@org">@org</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label for="Workspace" class="form-label fw-bold">Workspace</label>
+                            <select class="form-select" id="Workspace" name="Workspace" required disabled>
+                                <option value="">-- Select Workspace --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="button" class="btn btn-outline-secondary w-100" id="btnTestConnection" disabled>
+                                Test
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div id="connectionStatus" class="d-none">
+                                <span id="statusBadge" class="badge"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="FxEntryId" class="form-label fw-bold">FX Entry ID / Reference Key</label>
+                        <input type="text" class="form-control" id="FxEntryId" name="FxEntryId"
+                               placeholder="e.g., FX-20241101-0042 or numeric ID" required />
+                        <div class="form-text">Enter the primary identifier from the FX source table.</div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg" id="btnRunDiagnostic">
+                            Run Diagnostic
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(function () {
+        const $org = $('#Organization');
+        const $ws = $('#Workspace');
+        const $btnTest = $('#btnTestConnection');
+        const $status = $('#connectionStatus');
+        const $badge = $('#statusBadge');
+
+        $org.on('change', function () {
+            const org = $(this).val();
+            $ws.prop('disabled', true).html('<option value="">-- Loading... --</option>');
+            $btnTest.prop('disabled', true);
+            $status.addClass('d-none');
+
+            if (!org) {
+                $ws.html('<option value="">-- Select Workspace --</option>');
+                return;
+            }
+
+            $.get('/api/connection/workspaces', { org: org }, function (data) {
+                let options = '<option value="">-- Select Workspace --</option>';
+                data.forEach(function (ws) {
+                    options += '<option value="' + ws + '">' + ws + '</option>';
+                });
+                $ws.html(options).prop('disabled', false);
+            }).fail(function () {
+                $ws.html('<option value="">-- Error loading --</option>');
+            });
+        });
+
+        $ws.on('change', function () {
+            $btnTest.prop('disabled', !$(this).val());
+            $status.addClass('d-none');
+        });
+
+        $btnTest.on('click', function () {
+            const org = $org.val();
+            const ws = $ws.val();
+            if (!org || !ws) return;
+
+            $btnTest.prop('disabled', true).text('Testing...');
+            $status.removeClass('d-none');
+            $badge.attr('class', 'badge bg-secondary').text('Connecting...');
+
+            $.ajax({
+                url: '/api/connection/test',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ organization: org, workspace: ws }),
+                success: function (data) {
+                    if (data.connected) {
+                        $badge.attr('class', 'badge bg-success').text('Connected');
+                    } else {
+                        $badge.attr('class', 'badge bg-danger').text('Connection Failed');
+                    }
+                },
+                error: function (xhr) {
+                    const msg = xhr.responseJSON?.error || 'Connection Failed';
+                    $badge.attr('class', 'badge bg-danger').text(msg);
+                },
+                complete: function () {
+                    $btnTest.prop('disabled', false).text('Test');
+                }
+            });
+        });
+
+        $('#diagnosticForm').on('submit', function () {
+            $('#btnRunDiagnostic').prop('disabled', true).html(
+                '<span class="spinner-border spinner-border-sm me-2"></span>Running Diagnostic...'
+            );
+        });
+    });
+</script>
+}

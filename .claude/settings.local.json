@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(dotnet new:*)",
+      "Bash(dotnet restore:*)",
+      "Read(//d/Projects/dhimmr/**)",
+      "Read(//d/Projects/**)",
+      "Read(//d//**)",
+      "Bash(dotnet build:*)",
+      "Bash(DOTNET_ROOT=\"C:/Program Files/dotnet\" dotnet build)"
+    ]
+  }
+}

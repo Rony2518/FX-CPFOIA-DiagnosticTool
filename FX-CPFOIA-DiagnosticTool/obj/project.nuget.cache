@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "4GP2f68MJ/s=",
+  "success": true,
+  "projectFilePath": "D:\\Projects\\dhimmr\\New folder\\FX-CPFOIA-DiagnosticTool\\FX-CPFOIA-DiagnosticTool.csproj",
+  "expectedPackageFiles": [
+    "D:\\Projects\\.nuget\\packages\\dapper\\2.1.35\\dapper.2.1.35.nupkg.sha512",
+    "D:\\Projects\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "D:\\Projects\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.2\\microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512",
+    "D:\\Projects\\.nuget\\packages\\npgsql\\9.0.3\\npgsql.9.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

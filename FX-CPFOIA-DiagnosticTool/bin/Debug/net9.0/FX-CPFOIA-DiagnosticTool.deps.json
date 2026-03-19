@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "FX-CPFOIA-DiagnosticTool/1.0.0": {
+        "runtime": {
+          "FX-CPFOIA-DiagnosticTool.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FX-CPFOIA-DiagnosticTool/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
